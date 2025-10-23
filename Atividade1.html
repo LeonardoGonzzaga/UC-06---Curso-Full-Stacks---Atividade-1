@@ -1,0 +1,84 @@
+<script>
+// Solicitar dados do estoque inicial
+    let estoque = -1;
+    const CapMax = 250;                                                                                 //Definição de estoque máximo de 250 peças.
+    do {
+        estoque = parseInt(prompt("Adicione o valor inicial ao estoque!"));
+        if (estoque > 250) {                                                                     
+            alert("VALOR INVÁLIDO! O valor máximo do estoque é de 250 peças.");
+        } if (estoque < 0) {                                                                          //Estoque não poderá ser menor que 0.
+            alert("VALOR INVÁLIDO! O valor máximo do estoque não pode ser menor que zero.");
+            }
+        console.log(estoque);
+        }while (estoque > 250 || estoque < 0);                                                    //Condição para repetição do código até que um valor seja considerado válido
+        console.log("Estoque inicial digitado: " + estoque);
+     
+//Definir tipo de operação (Compra ou venda)
+
+    let tipo;
+    let qntComprada;
+    let qntVendida;
+    let NovoEstoque = qntComprada + estoque
+
+do{
+    let CapDisponivel = CapMax - estoque
+    do{                                                                                              //Loop para garantir a escolha de duas opções
+        tipo = prompt("Digite C para operações de compra ou V para operações de venda.").toUpperCase();           //Definição de operação
+        if(tipo !== "C" && tipo !== "V" && tipo !== "0"){
+            alert("Digite apenas C para compra ou V para venda. Se quiser encerrar, digite 0");
+        }
+        console.log("Tipo de operação escolhida: " + tipo);
+        }while(tipo !== "C" && tipo !== "V" && tipo !== "0");
+
+    if(tipo === "C"){                                                                                            //O que o sistema irá fazer caso o usuário digite C
+        do{
+            qntComprada = parseInt(prompt("Digite a quantidade comprada. Espaço disponível no estoque: " + CapDisponivel));
+            if(isNaN(qntComprada) || qntComprada < 0){
+                alert("Valor Inválido! Digite um número positivo")
+            }
+            NovoEstoque = qntComprada + estoque;
+
+            if (NovoEstoque > CapMax){
+                alert("A capacidade máxima do estoque é 250. Você comprou coisas demais >:|")
+            }else
+            estoque = NovoEstoque
+        }while(NovoEstoque > CapMax || isNaN(qntComprada) || qntComprada < 0)
+        alert("Compra registrada. Novo Estoque: " + estoque)
+        console.log("Quantidade comprada: " + qntComprada)
+        NovoEstoque = 0
+        console.log("Estoque: " + estoque)
+    
+    } else if(tipo === "V"){                                                                                    //O que o sistema irá fazer caso o usuário digite V
+        do{
+            qntVendida = parseInt(prompt("Digite a quantidade vendida. Disponível no estoque: " + estoque))
+        if (isNaN(qntVendida) || qntVendida < 0){
+            alert("Valor Inválido! Digite um número positivo para venda")
+        }
+        if(qntVendida > estoque){
+            alert("Estoque insuficiente. Você só possui " + estoque + " peças no estoque.");
+        }else{
+            estoque = estoque - qntVendida
+            console.log("Quantidade vendida: " + qntVendida)
+            console.log("Estoque: " + estoque)
+        }
+    }while(qntVendida > estoque || isNaN(qntVendida) || qntVendida < 0)                             
+}
+    alert("Venda registrada. Novo Estoque: " + estoque)
+
+
+} while(tipo !== "0")                                                                                           //Loop que garante a continuidade do código enquanto o usuário não digitar 0
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
